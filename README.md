@@ -1,15 +1,47 @@
-# Phone Lookup API
+<p align="center">
+  <img src="https://raw.githubusercontent.com/omkarcloud/botasaurus/master/images/mascot.png" alt="phone lookup api" />
+</p>
+<div align="center" style="margin-top: 0;">
+  <h1>✨ Phone Lookup API 📞</h1>
+  <p><strong>Identify the carrier, line type (mobile / landline / VoIP), validity, and formatting for any phone number worldwide. Clean JSON, one fast request per number.</strong></p>
+</div>
+<em>
+  <h5 align="center">(Programming Language - Python 3)</h5>
+</em>
+<p align="center">
+  <a href="#">
+    <img alt="phone-lookup-api forks" src="https://img.shields.io/github/forks/omkarcloud/phone-lookup-api?style=for-the-badge" />
+  </a>
+  <a href="#">
+    <img alt="Repo stars" src="https://img.shields.io/github/stars/omkarcloud/phone-lookup-api?style=for-the-badge&color=yellow" />
+  </a>
+</p>
+<p align="center">
+  <img src="https://views.whatilearened.today/views/github/omkarcloud/phone-lookup-api.svg" width="80px" height="28px" alt="View" />
+</p>
 
-REST API to get carrier name, line type (mobile/landline/VoIP), and phone number details for any phone number worldwide. 200 free lookups/month.
+Phone Lookup API tells you who carries a phone number and what kind of line it is. Send a number in E.164 format and get back clean JSON — whether it's valid, the carrier name, the line type (mobile, landline, or VoIP), the country, and both E.164 and national formatting — in a single fast request.
 
-## Features
+Use it to validate and clean phone lists, route SMS to mobile numbers only, flag VoIP numbers for fraud checks, and enrich CRM records with carrier and country. Works for numbers **worldwide** — pass any country's number in E.164 and get consistent, structured data back.
 
-- Identify carrier name for any phone number (Verizon, AT&T, T-Mobile, etc.)
-- Detect line type — mobile, landline, or VoIP
-- Validate phone numbers and get formatted output
-- Supports international numbers in E.164 format
-- 200 requests/month on free tier
-- Example Response:
+- **Rated Excellent — 4.6 based on 25 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
+
+[![Try the Phone Lookup API in the live playground — free, no signup](https://img.shields.io/badge/%E2%96%B6%20Playground-Run%20a%20live%20request%2C%20free-brightgreen?style=for-the-badge)](https://www.omkar.cloud/tools/carrier-lookup-api/playground?utm_source=github&utm_medium=cpc&utm_content=badge)
+
+[![Free Plan: 200 requests per month](https://img.shields.io/badge/Free%20tier-200%20requests%2Fmonth-blue?style=for-the-badge)](#pricing)
+
+The same lookup is also available on **Apify** and **RapidAPI**:
+
+[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/phone-lookup) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/Chetan11dev/api/phone-lookup-api)
+
+## Example: Look Up a Phone Number in One Request
+
+One request to the lookup API:
+
+```
+GET https://carrier-lookup-api.omkar.cloud/lookup?phone=+12128148373
+```
+
 ```json
 {
   "is_valid_number": true,
@@ -24,192 +56,146 @@ REST API to get carrier name, line type (mobile/landline/VoIP), and phone number
 }
 ```
 
-## Get API Key
+The `+` in a query string must be URL-encoded as `%2B`, so `phone=+12128148373` becomes `phone=%2B12128148373`.
 
-Create an account at [omkar.cloud](https://www.omkar.cloud/auth/sign-up?redirect=/api-key) to get your API key, and use it in requests. 200 requests are free every month.
+**[Run this exact request in the Playground — no signup, no key →](https://www.omkar.cloud/tools/carrier-lookup-api/playground?utm_source=github&utm_medium=cpc&utm_content=example)**
 
-## Quick Start
+The playground comes prefilled with this request and runs it against the live API in your browser. The JSON it returns is identical to what the API returns.
 
-```bash
-curl -X GET "https://carrier-lookup-api.omkar.cloud/lookup?phone=%2B14082292600" \
-  -H "API-Key: YOUR_API_KEY"
-```
+## Start Getting Data in Minutes
 
-```json
-{
-  "is_valid_number": true,
-  "line_type": "mobile",
-  "carrier": "Verizon Wireless",
-  "phone_number": "+12128148373",
-  "national_format": "(212) 814-8373",
-  "country_code": "US",
-  "calling_country_code": "1",
-  "mobile_country_code": "310",
-  "mobile_network_code": "012"
-}
-```
-
-## Installation
-
-### Python
-
-```bash
-pip install requests
-```
+Python and Node.js integration examples are available in the playground, so you can start looking up numbers in minutes.
 
 ```python
 import requests
 
 response = requests.get(
     "https://carrier-lookup-api.omkar.cloud/lookup",
-    params={"phone": "+14082292600"},
-    headers={"API-Key": "YOUR_API_KEY"}
+    params={"phone": "+12128148373"},   # requests encodes the + for you
+    headers={"API-Key": "YOUR_API_KEY"},
 )
 
-data = response.json()
-print(f"Carrier: {data['carrier']}, Line Type: {data['line_type']}")
+print(response.json())
 ```
-
-### Node.js
 
 ```bash
-npm install axios
-```
-
-```javascript
-import axios from "axios";
-
-const response = await axios.get("https://carrier-lookup-api.omkar.cloud/lookup", {
-    params: { phone: "+14082292600" },
-    headers: { "API-Key": "YOUR_API_KEY" }
-});
-
-console.log(`Carrier: ${response.data.carrier}, Line Type: ${response.data.line_type}`);
+curl -X GET "https://carrier-lookup-api.omkar.cloud/lookup?phone=%2B12128148373" \
+  -H "API-Key: YOUR_API_KEY"
 ```
 
 ## API Reference
 
-### Endpoint
+One GET request against `https://carrier-lookup-api.omkar.cloud`, authenticated with the `API-Key` header, returning JSON.
+
+### Carrier Lookup
+
+▶ [Try it live in the Playground →](https://www.omkar.cloud/tools/carrier-lookup-api/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-lookup)
 
 ```
-GET https://carrier-lookup-api.omkar.cloud/lookup
+GET https://carrier-lookup-api.omkar.cloud/lookup?phone=+12128148373
 ```
 
-### Headers
-
-| Header | Required | Description |
-|--------|----------|-------------|
-| `API-Key` | Yes | API key from [omkar.cloud/api-key](https://www.omkar.cloud/api-key) |
-
-### Parameters
+Identify the carrier and line type for any phone number worldwide.
 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
-| `phone` | Yes | Phone number to look up. Include country code in E.164 format (e.g., `+14082292600`) |
+| `phone` | Yes | The phone number in E.164 format — a `+`, the country code, then the number (e.g. `+12128148373`, `+447911123456`). URL-encode the `+` as `%2B`. |
 
-### Response Fields
+**Response fields**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `is_valid_number` | boolean | Whether the phone number is valid |
-| `line_type` | string | Type of phone line: `mobile`, `landline`, or `voip` |
-| `carrier` | string | Carrier name (e.g., "Verizon Wireless", "AT&T") |
-| `phone_number` | string | Number in E.164 international format |
-| `national_format` | string | Number formatted for local use (e.g., "(212) 814-8373") |
-| `country_code` | string | ISO country code (e.g., "US", "IN", "GB") |
-| `calling_country_code` | string | Country dialing code (e.g., "1" for US) |
-| `mobile_country_code` | string | MCC identifying the country of the mobile network |
-| `mobile_network_code` | string | MNC identifying the specific carrier |
+| Field | Description |
+|-------|-------------|
+| `is_valid_number` | Whether the number is a valid, dialable number. |
+| `line_type` | `mobile`, `landline`, or `voip`. |
+| `carrier` | The carrier / network name (e.g. `Verizon Wireless`). |
+| `phone_number` | The number in E.164 format. |
+| `national_format` | The number formatted for its country (e.g. `(212) 814-8373`). |
+| `country_code` | ISO 3166 alpha-2 country code (e.g. `US`). |
+| `calling_country_code` | International dialing code (e.g. `1`). |
+| `mobile_country_code` | MCC — mobile country code (mobile numbers). |
+| `mobile_network_code` | MNC — mobile network code (mobile numbers). |
 
-## Examples
+<details>
+<summary>Sample Response (click to expand)</summary>
 
-### Detect line type before sending SMS
-
-```python
-response = requests.get(
-    "https://carrier-lookup-api.omkar.cloud/lookup",
-    params={"phone": "+14082292600"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-data = response.json()
-if data["line_type"] == "mobile":
-    print("Safe to send SMS")
-elif data["line_type"] == "landline":
-    print("Cannot send SMS to landline — skip this number")
-elif data["line_type"] == "voip":
-    print("VoIP number detected — flag for review")
+```json
+{
+  "is_valid_number": true,
+  "line_type": "mobile",
+  "carrier": "Verizon Wireless",
+  "phone_number": "+12128148373",
+  "national_format": "(212) 814-8373",
+  "country_code": "US",
+  "calling_country_code": "1",
+  "mobile_country_code": "310",
+  "mobile_network_code": "012"
+}
 ```
 
-### Validate and enrich phone numbers
+</details>
 
-```python
-response = requests.get(
-    "https://carrier-lookup-api.omkar.cloud/lookup",
-    params={"phone": "+447911123456"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
+## Pricing
 
-data = response.json()
-if data["is_valid_number"]:
-    print(f"Carrier: {data['carrier']}, Country: {data['country_code']}")
-else:
-    print("Invalid phone number")
-```
+| Plan | Price | Requests/Month |
+|------|-------|----------------|
+| Free | $0 | 200 |
+| Starter | $16 | 20,000 |
+| Grow | $48 | 100,000 |
+| Scale | $148 | 400,000 |
 
-### Flag VoIP numbers for fraud prevention
+1 API call = 1 lookup
 
-```python
-response = requests.get(
-    "https://carrier-lookup-api.omkar.cloud/lookup",
-    params={"phone": "+12125551234"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
+Free Plan Available — [create your API key →](https://www.omkar.cloud/auth/sign-up?redirect=/api-key&utm_source=github&utm_medium=cpc&utm_content=pricing-signup). No credit card for the free tier.
 
-data = response.json()
-if data["line_type"] == "voip":
-    print("⚠️ VoIP number — possible fraud risk")
-```
+## FAQs
 
-## Error Handling
+### Can I try the API before signing up?
 
-```python
-response = requests.get(
-    "https://carrier-lookup-api.omkar.cloud/lookup",
-    params={"phone": "+14082292600"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
+Yes. The playground runs live requests in your browser — free, no account, no API key. [Try it in the Playground →](https://www.omkar.cloud/tools/carrier-lookup-api/playground?utm_source=github&utm_medium=cpc&utm_content=faq)
 
-if response.status_code == 200:
-    data = response.json()
-elif response.status_code == 401:
-    # Invalid API key
-    pass
-elif response.status_code == 429:
-    # Rate limit exceeded
-    pass
-```
+### What does the API tell me about a number?
 
-## Rate Limits
+Whether it's valid, the carrier/network name, the line type (mobile, landline, or VoIP), the country and dialing code, national and E.164 formatting, and — for mobile numbers — the MCC and MNC network codes.
 
-| Our Tier | Our Price | Our Requests |
-|----------|----------|-------------|
-| Free     | $0       | 200         |
-| Starter  | $16      | 1600        |
-| Grow     | $48      | 4800        |
-| Scale    | $148     | 14800       |
+### How do I detect mobile vs landline vs VoIP?
 
-## Use Cases
+The `line_type` field returns `mobile`, `landline`, or `voip`. Route SMS only to `mobile`, skip landlines, and flag `voip` numbers for extra fraud checks.
 
-- **SMS Delivery Optimization** — Check if a number is mobile before sending SMS. Skip landlines to cut failed delivery costs.
-- **Fraud Prevention** — Flag VoIP numbers during signup. Fraudsters use disposable VoIP numbers to create fake accounts.
-- **User Verification** — Confirm a phone number is valid and identify the carrier before sending OTP codes.
-- **Data Enrichment** — Add carrier and line type data to your customer database for better segmentation.
+### Does it work for international numbers?
 
-## Questions? We have answers.
+Yes. Pass any country's number in E.164 format (a `+`, the country code, then the number). The API returns the carrier, country, and formatting for numbers worldwide.
 
-Reach out anytime. We will solve your query within 1 working day.
+### Why is my request failing with a "+" in the number?
+
+In a URL query string, `+` means a space — you must URL-encode it as `%2B` (so `phone=%2B12128148373`). Most HTTP libraries (like Python's `requests`) encode it for you when you pass the number as a parameter.
+
+### How fresh and accurate is the data?
+
+Every request is answered live against up-to-date carrier and numbering data — not a stale local file you have to download and maintain.
+
+## More Data-Quality & Lead APIs
+
+- **[Email Verification API](https://github.com/omkarcloud/email-verification-api)** — the same clean JSON for email: check whether an address is valid, deliverable, disposable, or a role account, and catch typos before you send. Pair it with phone lookup to clean both columns of a lead list.
+
+- **[Google Maps Scraper (3,100+ GitHub Stars)](https://github.com/omkarcloud/google-maps-scraper)** — need tens of thousands of leads? Type a niche and a city ("dentists in New York") and get every matching business — name, address, phone, website, emails, rating, and reviews. The free tier alone pulls up to 100K leads a month.
+
+- **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)** — **Free and open source.** Point it at any website and get every email, phone number, and social profile on it, each with source pages and an official/unofficial flag.
+
+## Support
+
+Built by developers, for developers — when you reach out, you talk to the engineers who built the API, not a support script. Message us anytime and we'll solve your query within 1 working day.
+
 
 [![Contact Us on WhatsApp about Phone Lookup API](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://api.whatsapp.com/send?phone=918178804274&text=I%20have%20a%20question%20about%20the%20Phone%20Lookup%20API.)
 
-[![Contact Us on Email about Phone Lookup API](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](mailto:happy.to.help@omkar.cloud?subject=Phone%20Lookup%20API%20Question)
+Email: [happy.to.help@omkar.cloud](mailto:happy.to.help@omkar.cloud?subject=Phone%20Lookup%20API%20Question)
+
+[![Email Us about Phone Lookup API](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](mailto:happy.to.help@omkar.cloud?subject=Phone%20Lookup%20API%20Question)
+
+## Love It? Star It! ⭐
+
+From one developer to another: If the Phone Lookup API saved you time, please [star the repo](https://github.com/omkarcloud/phone-lookup-api).
+
+Here's why it matters: most developers judge an API by its stars before trying it. Your star helps the next developer — someone deciding whether the phone data here is real and reliable — try it with confidence.
+
+It takes only 1 second, and means the world to me.
