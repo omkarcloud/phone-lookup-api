@@ -28,11 +28,11 @@ Use it to validate and clean phone lists, route SMS to mobile numbers only, flag
 
 [![Try the Phone Lookup API in the live playground — free, no signup](https://img.shields.io/badge/%E2%96%B6%20Playground-Run%20a%20live%20request%2C%20free-brightgreen?style=for-the-badge)](https://www.omkar.cloud/tools/carrier-lookup-api/playground?utm_source=github&utm_medium=cpc&utm_content=badge)
 
-[![Free Plan: 200 requests per month](https://img.shields.io/badge/Free%20tier-200%20requests%2Fmonth-blue?style=for-the-badge)](#pricing)
+[![Free Plan: 100 requests per month](https://img.shields.io/badge/Free%20tier-100%20requests%2Fmonth-blue?style=for-the-badge)](#pricing)
 
-The same lookup is also available on **Apify** and **RapidAPI**:
+The same lookup is also available on **RapidAPI**:
 
-[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/phone-lookup) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/OmkarCloud/api/phone-lookup-api)
+[![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/OmkarCloud/api/best-phone-lookup-api-free-100-calls)
 
 ## Example: Look Up a Phone Number in One Request
 
@@ -138,10 +138,10 @@ Identify the carrier and line type for any phone number worldwide.
 
 | Plan | Price | Requests/Month |
 |------|-------|----------------|
-| Free | $0 | 200 |
-| Starter | $16 | 20,000 |
-| Grow | $48 | 100,000 |
-| Scale | $148 | 400,000 |
+| Free | $0 | 100 |
+| Starter | $16 | 1,600 |
+| Grow | $48 | 4,800 |
+| Scale | $148 | 14,800 |
 
 1 API call = 1 lookup
 
