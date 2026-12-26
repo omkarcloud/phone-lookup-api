@@ -30,10 +30,6 @@ Use it to validate and clean phone lists, route SMS to mobile numbers only, flag
 
 [![Free Plan: 100 requests per month](https://img.shields.io/badge/Free%20tier-100%20requests%2Fmonth-blue?style=for-the-badge)](#pricing)
 
-The same lookup is also available on **RapidAPI**:
-
-[![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/OmkarCloud/api/best-phone-lookup-api-free-100-calls)
-
 ## Example: Look Up a Phone Number in One Request
 
 One request to the lookup API:
