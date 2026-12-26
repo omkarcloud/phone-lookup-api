@@ -24,7 +24,7 @@ Phone Lookup API tells you who carries a phone number and what kind of line it i
 
 Use it to validate and clean phone lists, route SMS to mobile numbers only, flag VoIP numbers for fraud checks, and enrich CRM records with carrier and country. Works for numbers **worldwide** — pass any country's number in E.164 and get consistent, structured data back.
 
-- **Rated Excellent — 4.6 based on 25 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
+- **Rated Excellent — 4.7 based on 37 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
 
 [![Try the Phone Lookup API in the live playground — free, no signup](https://img.shields.io/badge/%E2%96%B6%20Playground-Run%20a%20live%20request%2C%20free-brightgreen?style=for-the-badge)](https://www.omkar.cloud/tools/carrier-lookup-api/playground?utm_source=github&utm_medium=cpc&utm_content=badge)
 
@@ -182,7 +182,7 @@ Every request is answered live against up-to-date carrier and numbering data —
 Built by developers, for developers — when you reach out, you talk to the engineers who built the API, not a support script. Message us anytime and we'll solve your query within 1 working day.
 
 
-[![Contact Us on WhatsApp about Phone Lookup API](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://api.whatsapp.com/send?phone=918178804274&text=I%20have%20a%20question%20about%20the%20Phone%20Lookup%20API.)
+[![Contact Us on WhatsApp about Phone Lookup API](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://www.omkar.cloud/l/phone-lookup-api-github-whatsapp)
 
 Email: [happy.to.help@omkar.cloud](mailto:happy.to.help@omkar.cloud?subject=Phone%20Lookup%20API%20Question)
 
